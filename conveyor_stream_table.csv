@@ -1,0 +1,3 @@
+Name,Mass Flow (kg/s),Mass Flow (kg/hr),Temperature (K),Pressure (Pa),Composition
+Input,0.2795138888888889,1006.25,298.15,101325,{'corn_stover': 1.0}
+Output,0.2795138888888889,1006.25,298.15,101325,{'corn_stover': 1.0}

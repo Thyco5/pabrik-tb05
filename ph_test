@@ -1,0 +1,97 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Step 1: Store the digitized data from the solid line (222°C) of the graph.
+# Manually extracted these (x, y) points: (mmol NaOH/l, pH)
+import numpy as np
+
+mmol_naoh_per_liter = np.array(
+    [  0,  10,  20,  30,  40,  50,  60,  70,  80,  90,
+     100, 110, 120, 130, 140, 150, 160, 170, 180, 190,
+     200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300]
+)
+
+ph = np.array(
+    [1.77, 1.80, 2.03, 2.50, 2.70, 3.22, 3.45, 3.60, 3.90, 4.17,
+     4.30, 4.50, 4.75, 5.00, 5.25, 5.75, 7.00, 9.00, 10.00, 10.60,
+     10.80, 11.10, 11.25, 11.40, 11.50, 11.55, 11.60, 11.70, 11.75, 11.83, 11.90]
+)
+
+# Step 2: Create interpolation functions.
+# It's useful to be able to find pH from mmol and vice-versa.
+def get_ph(mmol):
+    return np.interp(mmol, mmol_naoh_per_liter, ph)
+
+def get_mmol(target_ph):
+    return np.interp(target_ph, ph, mmol_naoh_per_liter)
+
+# Step 3: Define our process parameters for the buffering calculation.
+# We are starting from a near-neutral pH and going to our target pH.
+# Let's assume after neutralizing the Ca(OH)2, the pH is 8.0.
+start_ph = 8.0
+target_ph = 4.8
+
+# Step 4: Use the model to calculate the acid demand for buffering.
+# Get the corresponding "mmol NaOH" values from our interpolated function.
+mmol_at_start_ph = get_mmol(start_ph)
+mmol_at_target_ph = get_mmol(target_ph)
+
+# The difference is the amount of H+ equivalents needed per liter of slurry.
+# Reading the graph "backwards" (from high pH to low pH) gives us the acid demand.
+buffering_acid_demand_mmol_per_liter = mmol_at_start_ph - mmol_at_target_ph
+
+# Step 5: Convert this demand into a mass of sulfuric acid for our plant design.
+# Parameters from the dossier:
+total_slurry_flow_Q = 38.0  # m³/hr
+slurry_density = 1053  # kg/m³
+
+# Molar Mass of H2SO4 = 98.079 g/mol
+MM_h2so4 = 98.079  # g/mol
+
+# Calculate total slurry volume per hour
+total_slurry_liters = total_slurry_flow_Q * 1000  # L/hr
+
+# Calculate total moles of H+ needed for buffering per hour
+# H2SO4 is diprotic, so 1 mole of H2SO4 provides 2 moles (equivalents) of H+.
+# The titration curve is based on NaOH, which is monoprotic (1 OH- per mole).
+# Therefore, the mmol demand from the curve is for H+ equivalents.
+moles_H_plus_needed = (buffering_acid_demand_mmol_per_liter / 1000) * total_slurry_liters # mol/hr
+
+# Moles of H2SO4 needed per hour
+moles_h2so4_needed = moles_H_plus_needed / 2  # mol/hr
+
+# Mass of H2SO4 needed per hour for buffering
+mass_h2so4_buffering = moles_h2so4_needed * MM_h2so4 / 1000  # kg/hr
+
+# --- Print the results for clarity ---
+print(f"Digitized Titration Curve (Solid Line - 222°C):")
+print(f"pH values: {ph}")
+print(f"mmol NaOH/L values: {mmol_naoh_per_liter}\n")
+
+print(f"Buffering Calculation:")
+print(f"Starting pH (assumed post-neutralization): {start_ph}")
+print(f"Target pH: {target_ph}\n")
+
+print(f"mmol/L equivalent at Start pH ({start_ph}): {mmol_at_start_ph:.2f} mmol/L")
+print(f"mmol/L equivalent at Target pH ({target_ph}): {mmol_at_target_ph:.2f} mmol/L\n")
+
+print(f"Buffering Acid Demand: {buffering_acid_demand_mmol_per_liter:.2f} mmol of H+ per liter of slurry")
+print(f"Total H+ needed for buffering: {moles_H_plus_needed:.2f} mol/hr")
+print(f"Total H2SO4 needed for buffering: {moles_h2so4_needed:.2f} mol/hr\n")
+
+print(f"FINAL RESULT:")
+print(f"Mass of H2SO4 required for buffering step (m_acid,buffering): {mass_h2so4_buffering:.2f} kg/hr")
+
+# Plot the curve to visualize our data
+plt.figure(figsize=(8, 6))
+plt.plot(mmol_naoh_per_liter, ph, 'bo-', label='Digitized Data (222°C)')
+plt.axhline(y=start_ph, color='g', linestyle='--', label=f'Start pH = {start_ph}')
+plt.axhline(y=target_ph, color='r', linestyle='--', label=f'Target pH = {target_ph}')
+plt.axvline(x=mmol_at_start_ph, color='g', linestyle=':')
+plt.axvline(x=mmol_at_target_ph, color='r', linestyle=':')
+plt.xlabel('mmol equivalent / liter')
+plt.ylabel('pH')
+plt.title('Digitized Titration Curve for Buffering Calculation')
+plt.legend()
+plt.grid(True)
+plt.show()

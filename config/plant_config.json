@@ -1,0 +1,77 @@
+{
+  "target_output": {
+    "mass_flow_kg_hr": 1000.0,
+    "temperature_K": 298.15,
+    "pressure_Pa": 101325,
+    "composition": {
+      "glucan": 0.3619,
+      "xylan": 0.2005,
+      "lignin": 0.1794,
+      "protein": 0.0540,
+      "ash": 0.0675,
+      "acetyl_groups": 0.0270,
+      "extractives": 0.0097,
+      "moisture": 0.1000
+    },
+    "bulk_density_kg_m3": 60.0,
+    "particle_size_p80_um": 2000.0
+  },
+  "belt_conveyor": {
+    "length_m": 10.0,
+    "lift_m": 2.0,
+    "belt_width_m": 0.6,
+    "belt_speed_m_s": 2.0,
+    "troughing_angle_deg": 35.0,
+    "surcharge_angle_deg": 28.0,
+    "idler_spacing_m": 1.2,
+    "ambient_temp_C": 25.0
+  },
+  "corn_stover": {
+    "moisture_content_percent": 10.0,
+    "temperature_K": 298.15,
+    "pressure_Pa": 101325,
+    "particle_size_p80_um": 2000.0,
+    "feedstock_type": "default_corn_stover"
+  },
+  "rotary_drum_washer": {
+    "residence_time_min": 20.0,
+    "water_to_solids_ratio": 5.0,
+    "rotational_speed_rpm": 4.0,
+    "drum_slope_deg": 2.0,
+    "fill_factor": 0.15,
+    "residence_time_constant": 1.77,
+    "drive_efficiency": 0.90,
+    "service_factor": 1.25,
+    "water_components": {
+      "soluble_ash": {
+        "solubility_percent": 0.4,
+        "components": {
+          "potassium": 0.6,
+          "chloride": 0.3,
+          "sodium": 0.1
+        }
+      },
+      "soluble_organics": {
+        "solubility_percent": 0.1,
+        "components": {
+          "acetic_acid": 0.4,
+          "furfural": 0.3,
+          "hmf": 0.3
+        }
+      },
+      "suspended_solids": {
+        "percentage": 0.05,
+        "composition": {
+          "cellulose": 0.6,
+          "hemicellulose": 0.3,
+          "lignin": 0.1
+        }
+      }
+    }
+  },
+  "simulation": {
+    "tolerance": 0.01,
+    "max_iterations": 20,
+    "report_format": "excel"
+  }
+}

@@ -1,0 +1,4 @@
+Stream ID,Location,Mass Flow (kg/s),Mass Flow (kg/hr),Temperature (K),Temperature (°C),Pressure (Pa),Phase,Bulk Density (kg/m³),Particle Size (µm),glucan (%),xylan (%),lignin (%),protein (%),ash (%),acetyl_groups (%),extractives (%),moisture (%)
+S01,Corn Stover Receiving,0.2777777777777778,1000.0,298.15,25.0,101325,mixed,60.0,2000.0,36.18900000000001,20.052,17.937,5.4,6.75,2.7,0.9720000000000001,10.0
+S02,After Belt Conveyor,0.2777777777777778,1000.0,298.15,25.0,101325,mixed,60.0,2000.0,36.19,20.05,17.94,5.4,6.75,2.7,0.97,10.0
+TARGET,Target Output,0.2777777777777778,1000.0,298.15,25.0,101325,mixed,60.0,2000.0,36.19,20.05,17.94,5.4,6.75,2.7,0.97,10.0
